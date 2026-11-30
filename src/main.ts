@@ -715,6 +715,8 @@ function resize(): void {
   for (let i = 0; i < flakes; i++) {
     snow.push({ x: rand(0, W), y: rand(0, H), r: rand(0.4, 1.6), v: rand(4, 16), phase: rand(0, TAU) });
   }
+  // The glass moved: everyone finds somewhere new inside it.
+  for (const fish of fishes) if (fish.bite === null) fish.pickTarget();
 }
 
 function populate(): void {
@@ -924,6 +926,8 @@ function frame(now: number): void {
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
   const t = now / 1000;
+  // A tab opened in the background can start with no size at all: wait for a real tank before filling it.
+  if (fishes.length === 0 && W > 100 && H > 100) populate();
   step(dt, t);
   render(t);
   requestAnimationFrame(frame);
@@ -972,13 +976,13 @@ canvas.addEventListener('pointerdown', (event) => {
 window.addEventListener('resize', resize);
 
 resize();
-populate();
 requestAnimationFrame(frame);
 
 // For taking the preview picture: ?bite makes the nearest fish go for the middle of the glass.
 if (new URLSearchParams(location.search).has('bite')) {
   Object.assign(window, { fishes });
   setTimeout(() => {
+    if (fishes.length === 0) return;
     let nearest = at(fishes, 0);
     for (const fish of fishes) if (fish.distanceTo(W / 2, H / 2) < nearest.distanceTo(W / 2, H / 2)) nearest = fish;
     nearest.bite = { t: 0, x: W / 2, y: H / 2, snapped: false };
