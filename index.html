@@ -3,14 +3,41 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>The Living Fishtank</title>
+    <meta name="description" content="A tank of deep-water fish with too many teeth and too much trailing behind them. Click one and it bites." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="The Living Fishtank" />
+    <meta property="og:description" content="Deep-water fish with too many teeth and too much trailing behind them. Click one and it bites." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🐟%3C/text%3E%3C/svg%3E" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #010409;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        cursor: none;
+        touch-action: none;
+      }
+      p {
+        position: fixed;
+        left: 1rem;
+        bottom: 0.8rem;
+        margin: 0;
+        color: rgba(190, 225, 235, 0.45);
+        font: italic 0.8125rem/1.3 Georgia, serif;
+        letter-spacing: 0.04em;
+        pointer-events: none;
+      }
+    </style>
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
@@ -18,5 +45,6 @@
     <!-- day: the day of December this was made for, 1 to 24. -->
     <advent-badge day="1"></advent-badge>
     <main id="app"></main>
+    <p>The living fishtank. Click a fish. It bites.</p>
   </body>
 </html>
